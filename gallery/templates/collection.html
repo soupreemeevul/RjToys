@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if section == "completed" %}Completed customs{% else %}On the workbench{% endif %}{% endblock %}
+{% block content %}
+  <h1>{% if section == "completed" %}Completed customs{% else %}On the workbench{% endif %}</h1>
+  <div class="collection">
+    {% for figure in figures %}
+      {% include "figure.html" %}
+    {% empty %}
+      <p>No photos here yet. Check back soon!</p>
+    {% endfor %}
+  </div>
+
+  {% if section == "completed" %}
+    <section class="intro" aria-labelledby="maker">
+      <h2 id="maker">Meet the Maker</h2>
+      <p>Behind RJ Toys is a passion for creating one-of-a-kind custom action figures.
+        Through kitbashing, customization, and careful attention to detail,
+        familiar characters are reimagined as unique, handcrafted pieces.</p>
+      <p>From completed figures to projects still taking shape on the workbench,
+        RJ Toys offers a look into the creativity and craftsmanship behind each build.</p>
+      <a class="button" href="{% url 'contact' %}">Ask about a commission</a>
+    </section>
+  {% endif %}
+{% endblock %}

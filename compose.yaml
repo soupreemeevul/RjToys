@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      RJ_PUBLIC_HOST: ${RJ_PUBLIC_HOST:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - gallery-data:/data
+
+volumes:
+  gallery-data:

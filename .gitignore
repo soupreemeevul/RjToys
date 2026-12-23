@@ -8,3 +8,11 @@ Thumbs.db
 
 # Log files
 *.log
+
+# Python and local gallery state
+.venv/
+__pycache__/
+*.py[cod]
+data/
+*.sqlite3*
+.ruff_cache/

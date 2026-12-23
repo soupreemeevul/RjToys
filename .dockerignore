@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!manage.py
+!start.sh
+!gallery/
+!images/
+!assets/
+**/__pycache__/
+**/*.pyc

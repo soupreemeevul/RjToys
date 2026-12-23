@@ -5,7 +5,7 @@
       "name": "RJ Toys — browser debugging",
       "type": "msedge",
       "request": "launch",
-      "file": "E:/RJtoys/index.html"
+      "url": "http://127.0.0.1:8000/"
     }
   ]
 }

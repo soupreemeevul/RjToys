@@ -1,0 +1,10 @@
+<figure class="card gallery-card">
+  <img class="card-img-top img-fluid" src="{% url 'photo' figure.image_name %}"
+       width="{{ figure.width }}" height="{{ figure.height }}"
+       alt="{{ figure.alt_text|default:figure.title }}"
+       {% if forloop.counter > 2 %}loading="lazy"{% endif %}>
+  <figcaption class="card-body">
+    <h2>{{ figure.title }}</h2>
+    {% if figure.caption %}<p>{{ figure.caption|linebreaksbr }}</p>{% endif %}
+  </figcaption>
+</figure>

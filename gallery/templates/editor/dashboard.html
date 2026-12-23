@@ -1,0 +1,22 @@
+{% extends "editor/base.html" %}
+{% block title %}Gallery editor{% endblock %}
+{% block editor %}
+  <div class="heading">
+    <h1>My gallery</h1>
+    <a class="button" href="{% url 'new' %}"><span aria-hidden="true">＋</span> Add a photo</a>
+  </div>
+  {% if drafts %}
+    <h2 class="eyebrow">Drafts · Only you</h2>
+    <div class="entries">
+      {% for figure in drafts %}{% include "editor/entry.html" %}{% endfor %}
+    </div>
+  {% endif %}
+  <h2 class="eyebrow">Published</h2>
+  <div class="entries">
+    {% for figure in published %}
+      {% include "editor/entry.html" %}
+    {% empty %}
+      <p>No published photos yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap');
+
+:root {
+  --ink: #29203c;
+  --blue: #293b70;
+  --plum: #613f83;
+  --gold: #b18a49;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #e5d9f2;
+  font: 1.05rem/1.65 var(--serif);
+}
+
+a { color: var(--plum); text-underline-offset: .2em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+h1, h2, h3 { color: var(--blue); font: bold 2rem/1.18 var(--serif); margin: 0; }
+
+.wordmark {
+  display: inline-block;
+  font: 3.25rem/1.18 'Uncial Antiqua', Georgia, serif;
+  color: var(--plum);
+  background: linear-gradient(110deg, var(--blue), var(--plum) 55%, #925ca2);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .3px var(--gold);
+  text-decoration: none;
+}
+
+.masthead { padding: 1.6rem 1rem 0; text-align: center; }
+.masthead nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  margin-top: 1rem;
+}
+
+.masthead nav a {
+  color: var(--blue);
+  text-decoration: none;
+  padding: .45rem .5rem;
+  border-bottom: 2px solid transparent;
+}
+.masthead nav a:hover, .masthead nav [aria-current] { border-color: var(--gold); }
+.masthead nav [aria-current] { font-weight: bold; }
+
+.site main {
+  width: min(72rem, 92%);
+  margin: clamp(2rem, 5vw, 3rem) auto 4rem;
+  text-align: center;
+}
+.site h1::after, .intro h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--gold);
+  margin: .8rem auto 1.6rem;
+}
+.collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 22rem));
+  align-items: start;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.gallery-card {
+  margin: 0;
+  border: 1px solid var(--gold);
+  border-radius: .5rem;
+  background: #f1eafa;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px #39225510;
+  text-align: center;
+}
+.gallery-card img { display: block; width: 100%; height: auto; }
+.gallery-card figcaption { padding: 1rem; font: 1.05rem/1.5 var(--serif); }
+.gallery-card h2 { font-size: 1.3rem; }
+.gallery-card p { margin: .5rem 0 0; }
+.intro { max-width: 42rem; margin: 3rem auto; }
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  min-height: 3rem;
+  padding: .8rem 1.25rem;
+  border: 0;
+  border-radius: .8rem;
+  font: 650 1rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  background: var(--plum);
+  color: white;
+  cursor: pointer;
+}
+.button:hover { background: #462a67; color: white; }
+.button:disabled { cursor: wait; opacity: .7; }

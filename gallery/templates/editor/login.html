@@ -1,0 +1,22 @@
+{% extends "editor/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block editor %}
+  <form class="panel login" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">Gallery editor</p>
+    <h1>Sign in</h1>
+    {% if limited %}
+      <p role="alert">Too many attempts. Wait five minutes, then try again.</p>
+    {% elif form.errors %}
+      <p role="alert">Check your username and password and try again.</p>
+    {% endif %}
+    <label for="{{ form.username.id_for_label }}">Username</label>
+    <input id="{{ form.username.id_for_label }}" type="text" name="username" required
+           autocomplete="username" autocapitalize="none" spellcheck="false"
+           value="{{ form.username.value|default_if_none:'' }}">
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    {{ form.password }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="button" type="submit">Sign in</button>
+  </form>
+{% endblock %}

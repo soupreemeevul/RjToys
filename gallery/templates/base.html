@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gallery{% endblock %} · RJtoys</title>
+  {% block head %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet" crossorigin="anonymous"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB">
+  {% endblock %}
+  <link rel="stylesheet" href="/styles.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}site{% endblock %}">
+  {% block header %}
+    <header class="masthead">
+      <a class="wordmark" href="{% url 'home' %}">RJtoys</a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'home' %}" {% if section == "completed" %}aria-current="page"{% endif %}>Completed customs</a>
+        <a href="{% url 'workbench' %}" {% if section == "workbench" %}aria-current="page"{% endif %}>On the workbench</a>
+        <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == "contact" %}aria-current="page"{% endif %}>Contact &amp; Commissions</a>
+      </nav>
+    </header>
+  {% endblock %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "editor/base.html" %}
+{% block title %}Preview{% endblock %}
+{% block editor %}
+  <div class="narrow preview">
+    <a class="back" href="{% url 'dashboard' %}">← My gallery</a>
+    <h1>Preview</h1>
+    <p class="section-label">{{ figure.get_section_display }}</p>
+    {% include "figure.html" %}
+    <form class="publish" method="post" action="{% url 'status' figure.pk %}">
+      {% csrf_token %}
+      <a href="{% url 'edit' figure.pk %}">Edit</a>
+      {% if not figure.published %}
+        <button class="button" type="submit" name="action" value="publish">Publish</button>
+      {% endif %}
+    </form>
+  </div>
+{% endblock %}

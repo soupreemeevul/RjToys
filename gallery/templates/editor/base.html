@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/editor.css">{% endblock %}
+{% block body_class %}editor{% endblock %}
+{% block header %}
+  <header class="toolbar">
+    <div>
+      <a class="wordmark" href="{% url 'dashboard' %}">RJtoys</a>
+      <a href="{% url 'home' %}">View site <span aria-hidden="true">↗</span></a>
+      {% if user.is_staff %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button type="submit" class="quiet">Sign out</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+{% endblock %}
+{% block content %}
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block editor %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "editor/base.html" %}
+{% block title %}{% if figure.pk %}Edit photo{% else %}Add a photo{% endif %}{% endblock %}
+{% block editor %}
+  <div class="narrow">
+    <a class="back" href="{% url 'dashboard' %}">← My gallery</a>
+    <h1>{% if figure.pk %}Edit photo{% else %}Add a photo{% endif %}</h1>
+    <form class="panel" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label for="{{ form.photo.id_for_label }}" class="picker">
+        <img id="selection" alt="" {% if figure.pk %}src="{% url 'photo' figure.image_name %}"{% else %}hidden{% endif %}>
+        <span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9 4h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="selection-label">{% if figure.pk %}Replace photo{% else %}Take or choose a photo{% endif %}</span>
+        </span>
+        <small>HEIC, JPEG, PNG or WebP · Up to 25 MB</small>
+        {{ form.photo }}
+      </label>
+      {{ form.photo.errors }}
+      <label for="{{ form.title.id_for_label }}">Title</label>
+      {{ form.title }}
+      {{ form.title.errors }}
+      <label for="{{ form.caption.id_for_label }}">Caption <small>Optional</small></label>
+      {{ form.caption }}
+      {{ form.caption.errors }}
+      <fieldset>
+        <legend>Where should it appear?</legend>
+        <div class="choices">
+          {% for radio in form.section %}{{ radio }}{% endfor %}
+        </div>
+        {{ form.section.errors }}
+      </fieldset>
+      <details {% if form.alt_text.errors or form.alt_text.value %}open{% endif %}>
+        <summary>Image description <small>Optional</small></summary>
+        <label for="{{ form.alt_text.id_for_label }}">Describe the photo for screen readers</label>
+        {{ form.alt_text }}
+        {{ form.alt_text.errors }}
+      </details>
+      {% if figure.published %}
+        <button type="submit" class="button">Save changes</button>
+        <p class="hint">Changes will appear on the site immediately.</p>
+      {% else %}
+        <button type="submit" class="button">Save &amp; preview</button>
+        <p class="hint">Your photo stays private until you publish it.</p>
+      {% endif %}
+    </form>
+  </div>
+  <script src="/picker.js" defer></script>
+{% endblock %}

@@ -1,0 +1,20 @@
+<article class="entry">
+  <img src="{% url 'photo' figure.image_name %}" alt="" loading="lazy" width="88" height="112">
+  <div>
+    <p class="section-label">{{ figure.get_section_display }}</p>
+    <h3>{{ figure.title }}</h3>
+    {% if figure.caption %}<p>{{ figure.caption|truncatechars:80 }}</p>{% endif %}
+    <form class="actions" method="post" action="{% url 'status' figure.pk %}">
+      {% csrf_token %}
+      <a href="{% url 'edit' figure.pk %}">Edit</a>
+      {% if figure.published %}
+        {% if figure.section == "workbench" %}
+          <button type="submit" name="action" value="complete">Mark complete</button>
+        {% endif %}
+        <button type="submit" name="action" value="unpublish">Unpublish</button>
+      {% else %}
+        <a href="{% url 'preview' figure.pk %}">Preview &amp; publish</a>
+      {% endif %}
+    </form>
+  </div>
+</article>
