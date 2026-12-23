@@ -55,7 +55,30 @@ server on port 8000 first. The published port binds only to `127.0.0.1`.
 Rebuild or recreate the web container after a test upload and confirm the post
 survives. Keep the same Compose project name and volume. `down -v` deletes data.
 
-### Behind the existing HTTPS tunnel
+### Codsworth: first cutover behind the existing HTTPS tunnel
+
+Codsworth has a separate `~/rjtoys/compose.yaml`, an Nginx `website` service
+serving `site/`, and a `tunnel` service. Keep `site/` on the original static
+revision. Place this checkout in `~/rjtoys/gallery` alongside it. From `~/rjtoys`:
+
+```bash
+bash gallery/deploy/codsworth.sh stage
+bash gallery/deploy/codsworth.sh account
+bash gallery/deploy/codsworth.sh activate
+```
+
+Run one step at a time. `stage` builds the app, runs tests, starts it privately
+on loopback port 18080, and checks the proxy config. `account` creates a staff
+login interactively. `activate` installs a Compose override and recreates only
+Nginx. It rolls back if port 8080 fails the editor check. Verify the public site
+and `/admin/` after cutover. For manual rollback, run
+`bash gallery/deploy/codsworth.sh rollback` from the same directory.
+
+Once activated, run Compose commands from `~/rjtoys` and substitute **gallery**
+for **web** in the backup examples below. Nginx still answers to the existing
+tunnel. It forwards the original HTTPS scheme and allows 25 MiB uploads.
+
+### Other HTTPS tunnel deployments
 
 - Keep the old site running until the new origin is verified. Confirm which Docker
   network the tunnel uses. A tunnel in a separate container needs a shared private
