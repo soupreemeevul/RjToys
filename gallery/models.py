@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 
 class Figure(models.Model):
@@ -22,3 +23,8 @@ class Figure(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def photo_url(self):
+        path = reverse("photo", args=[self.image_name])
+        return f"{path}?v={self.updated_at:%Y%m%d%H%M%S%f}"

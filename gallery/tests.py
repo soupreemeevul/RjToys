@@ -109,3 +109,17 @@ class GalleryTests(TestCase):
         self.assertContains(response, "Choose a HEIC")
         original.refresh_from_db()
         self.assertEqual((original.title, original.jpeg), before)
+
+    def test_replacing_an_original_bypasses_the_old_cached_url(self):
+        figure = Figure.objects.first()
+        original_url = figure.photo_url
+        self.assertContains(self.visitor.get("/"), original_url)
+        self.client.post(reverse("edit", args=[figure.pk]), {
+            **self.details, "section": "completed", "photo": photo_upload(),
+        })
+        figure.refresh_from_db()
+        self.assertNotEqual(original_url, figure.photo_url)
+        page = self.visitor.get("/")
+        self.assertContains(page, figure.photo_url)
+        self.assertContains(page, "/styles.css?v=")
+        self.assertEqual(self.visitor.get(figure.photo_url).content, figure.jpeg)

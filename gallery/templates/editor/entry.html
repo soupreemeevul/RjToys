@@ -1,5 +1,5 @@
 <article class="entry">
-  <img src="{% url 'photo' figure.image_name %}" alt="" loading="lazy" width="88" height="112">
+  <img src="{{ figure.photo_url }}" alt="" loading="lazy" width="88" height="112">
   <div>
     <p class="section-label">{{ figure.get_section_display }}</p>
     <h3>{{ figure.title }}</h3>

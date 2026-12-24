@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load gallery_assets %}
 {% block head %}<meta name="robots" content="noindex,nofollow">{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="/editor.css">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% asset_url 'editor.css' %}">{% endblock %}
 {% block body_class %}editor{% endblock %}
 {% block header %}
   <header class="toolbar">

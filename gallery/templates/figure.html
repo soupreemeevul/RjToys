@@ -1,5 +1,5 @@
 <figure class="card gallery-card">
-  <img class="card-img-top img-fluid" src="{% url 'photo' figure.image_name %}"
+  <img class="card-img-top img-fluid" src="{{ figure.photo_url }}"
        width="{{ figure.width }}" height="{{ figure.height }}"
        alt="{{ figure.alt_text|default:figure.title }}"
        {% if forloop.counter > 2 %}loading="lazy"{% endif %}>
